@@ -1,0 +1,9 @@
+id: BR-TEMPC-3
+status: in_force
+statement: The page converts only between Celsius and Fahrenheit
+approved:
+  by: elmpp
+  at: '2026-12-29'
+  gate: product
+supersedes: []
+superseded_by: ''

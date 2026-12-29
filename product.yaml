@@ -1,0 +1,58 @@
+# Temperature Converter governance manifest, read by the Valxel SDLC tool.
+# Written from the product brief approved at the product gate; changes are pull requests.
+# Repos are added here as features create them (the product architecture lists them).
+product_id: TEMPC
+name: Temperature Converter
+constitution: constitution.md
+context: context.md
+depends_on: []
+runtime:
+  openchoreo_project: tempc
+  pipeline:
+  - dev
+  - staging
+  - production
+  tier: 3
+  stage: pilot
+  data_planes:
+    non_production: tempc-nonprod
+    production: tempc-prod
+  observability:
+    non_production: shared
+    production: tempc-observe
+budget_usd: 19   # hard cap: 25 USD for the whole test run, less 3.99 spent on the inception and a margin of 2
+# As TNOTE: the architect's session alone outruns the default 15% share for documents.
+budget_shares:
+  documents: 40
+  plan: 5
+  build: 35
+  fixes: 15
+  release: 5
+# Test run with one person: one critic and fix loop, express path (no discovery, no UX design).
+max_loops: 1
+workflow:
+  profiles: [feature, express]
+  default: express
+repos: []
+repo_prefix: tempc-
+# elmpp approves every gate: valxel-eval has no GitHub teams.
+approvers:
+  g1:
+  - elmpp
+  g2:
+  - elmpp
+  g3:
+  - elmpp
+  g4:
+  - elmpp
+  g5:
+  - elmpp
+  security:
+  - elmpp
+  g6:
+  - elmpp
+  traceability:
+  - elmpp
+high_risk_paths:
+- src/auth/
+- migrations/

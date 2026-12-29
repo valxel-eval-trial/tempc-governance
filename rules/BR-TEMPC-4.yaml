@@ -1,0 +1,9 @@
+id: BR-TEMPC-4
+status: in_force
+statement: Empty input or a lone minus sign shows no result and no message
+approved:
+  by: elmpp
+  at: '2026-12-29'
+  gate: product
+supersedes: []
+superseded_by: ''

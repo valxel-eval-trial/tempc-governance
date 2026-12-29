@@ -1,0 +1,9 @@
+id: BR-TEMPC-1
+status: in_force
+statement: Every conversion shown matches the exact formula (°F = °C × 9/5 + 32 and its inverse) to within 0.1 degree
+approved:
+  by: elmpp
+  at: '2026-12-29'
+  gate: product
+supersedes: []
+superseded_by: ''

@@ -1,0 +1,10 @@
+id: BR-TEMPC-6
+status: in_force
+statement: The page makes no network requests after it loads and sets no cookies, local storage or other client
+  storage
+approved:
+  by: elmpp
+  at: '2026-12-29'
+  gate: product
+supersedes: []
+superseded_by: ''

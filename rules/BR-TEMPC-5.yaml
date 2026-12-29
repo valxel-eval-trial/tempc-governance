@@ -1,0 +1,10 @@
+id: BR-TEMPC-5
+status: in_force
+statement: Input with letters, or a value below absolute zero (−273.15 °C / −459.67 °F), shows a short message and
+  no number
+approved:
+  by: elmpp
+  at: '2026-12-29'
+  gate: product
+supersedes: []
+superseded_by: ''

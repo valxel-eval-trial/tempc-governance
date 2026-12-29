@@ -1,0 +1,9 @@
+id: BR-TEMPC-2
+status: in_force
+statement: Results are shown to one decimal place
+approved:
+  by: elmpp
+  at: '2026-12-29'
+  gate: product
+supersedes: []
+superseded_by: ''
