@@ -1,0 +1,225 @@
+{
+  "title": "TEMPC: components",
+  "uid": "valxel-tempc-components",
+  "tags": [
+    "valxel",
+    "TEMPC"
+  ],
+  "schemaVersion": 39,
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "description": "Each component's targets as approved at G4, from its dashboard template in the platform's catalog. Change it through the plan (G4 or the tuning review); the platform rewrites it.",
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "label": "Plane",
+        "type": "datasource",
+        "query": "prometheus"
+      },
+      {
+        "name": "environment",
+        "label": "Environment",
+        "type": "query",
+        "datasource": {
+          "uid": "$datasource"
+        },
+        "refresh": 2,
+        "query": {
+          "query": "label_values(environment)",
+          "refId": "env"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "row",
+      "title": "tempc-web (http-service v2)",
+      "id": 1,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "collapsed": false
+    },
+    {
+      "type": "timeseries",
+      "title": "Requests per second",
+      "id": 2,
+      "datasource": {
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(http_server_requests_seconds_count{component=\"tempc-web\", environment=\"$environment\"}[$__rate_interval]))",
+          "datasource": {
+            "uid": "$datasource"
+          }
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Server errors (share of requests)",
+      "id": 3,
+      "datasource": {
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 6,
+        "y": 1
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(sum(rate(http_server_requests_seconds_count{component=\"tempc-web\", environment=\"$environment\", outcome=\"SERVER_ERROR\"}[$__rate_interval]))) / (sum(rate(http_server_requests_seconds_count{component=\"tempc-web\", environment=\"$environment\"}[$__rate_interval])))",
+          "datasource": {
+            "uid": "$datasource"
+          }
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Within the latency budget (share)",
+      "id": 4,
+      "datasource": {
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(sum(rate(http_server_requests_seconds_bucket{component=\"tempc-web\", environment=\"$environment\", le=\"0.5\"}[$__rate_interval]))) / (sum(rate(http_server_requests_seconds_count{component=\"tempc-web\", environment=\"$environment\"}[$__rate_interval])))",
+          "datasource": {
+            "uid": "$datasource"
+          }
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Error budget left this month",
+      "id": 5,
+      "datasource": {
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 1
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "1 - ((sum(rate(http_server_requests_seconds_count{component=\"tempc-web\", environment=\"$environment\", outcome=\"SERVER_ERROR\"}[30d]))) / (sum(rate(http_server_requests_seconds_count{component=\"tempc-web\", environment=\"$environment\"}[30d])))) / 0.005",
+          "datasource": {
+            "uid": "$datasource"
+          }
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Pods reporting",
+      "id": 6,
+      "datasource": {
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count(count by (pod) (http_server_requests_seconds_count{component=\"tempc-web\", environment=\"$environment\"}))",
+          "datasource": {
+            "uid": "$datasource"
+          }
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Product events (the goals' counts)",
+      "id": 7,
+      "datasource": {
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 6,
+        "y": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (event) (increase(valxel_events_total{component=\"tempc-web\", environment=\"$environment\"}[1h]))",
+          "datasource": {
+            "uid": "$datasource"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+groups:
+- name: valxel-tempc-slo
+  rules:
+  - alert: tempc-web-fast-burn
+    expr: ((sum(rate(valxel_sli_http_requests_seconds_count{component="tempc-web",
+      outcome="SERVER_ERROR"}[1h]))) / (sum(rate(valxel_sli_http_requests_seconds_count{component="tempc-web"}[1h]))))
+      > 0.072 and ((sum(rate(valxel_sli_http_requests_seconds_count{component="tempc-web",
+      outcome="SERVER_ERROR"}[5m]))) / (sum(rate(valxel_sli_http_requests_seconds_count{component="tempc-web"}[5m]))))
+      > 0.072
+    for: 2m
+    every: 1m
+    labels:
+      valxel_product: TEMPC
+      component: tempc-web
+      severity: critical
+      valxel_alert: fast-burn
+    annotations:
+      summary: 'tempc-web: 2% of the month''s error budget in an hour: errors over
+        7.2% of requests'
+      target: 99.5% available
+  - alert: tempc-web-medium-burn
+    expr: ((sum(rate(valxel_sli_http_requests_seconds_count{component="tempc-web",
+      outcome="SERVER_ERROR"}[6h]))) / (sum(rate(valxel_sli_http_requests_seconds_count{component="tempc-web"}[6h]))))
+      > 0.03 and ((sum(rate(valxel_sli_http_requests_seconds_count{component="tempc-web",
+      outcome="SERVER_ERROR"}[30m]))) / (sum(rate(valxel_sli_http_requests_seconds_count{component="tempc-web"}[30m]))))
+      > 0.03
+    for: 15m
+    every: 5m
+    labels:
+      valxel_product: TEMPC
+      component: tempc-web
+      severity: high
+      valxel_alert: medium-burn
+    annotations:
+      summary: 'tempc-web: 5% of the month''s error budget in 6 hours: errors over
+        3% of requests'
+      target: 99.5% available
+  - alert: tempc-web-slow-burn
+    expr: ((sum(rate(valxel_sli_http_requests_seconds_count{component="tempc-web",
+      outcome="SERVER_ERROR"}[3d]))) / (sum(rate(valxel_sli_http_requests_seconds_count{component="tempc-web"}[3d]))))
+      > 0.005 and ((sum(rate(valxel_sli_http_requests_seconds_count{component="tempc-web",
+      outcome="SERVER_ERROR"}[6h]))) / (sum(rate(valxel_sli_http_requests_seconds_count{component="tempc-web"}[6h]))))
+      > 0.005
+    for: 1h
+    every: 30m
+    labels:
+      valxel_product: TEMPC
+      component: tempc-web
+      severity: warning
+      valxel_alert: slow-burn
+    annotations:
+      summary: 'tempc-web: 10% of the month''s error budget in 3 days: errors over
+        0.5% of requests'
+      target: 99.5% available
+  - alert: tempc-web-at-capacity
+    expr: count(count by (pod) (valxel_sli_http_requests_seconds_count{component="tempc-web"}))
+      >= 1
+    for: 15m
+    every: 1m
+    labels:
+      valxel_product: TEMPC
+      component: tempc-web
+      severity: warning
+      valxel_alert: at-capacity
+    annotations:
+      summary: 'tempc-web: Replicas at the approved maximum (1) for 15 minutes'
