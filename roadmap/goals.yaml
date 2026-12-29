@@ -1,0 +1,35 @@
+goals:
+- id: GOAL-TEMPC-1
+  title: Conversions are correct in both directions
+  measure: 100% of the 20 reference checks match to within 0.1 degree in an automated
+    test on every pull request, from the first build through staging sign-off. The
+    checks are the 10 reference values, Celsius to Fahrenheit and Fahrenheit to Celsius.
+  period: ''
+  metric:
+    source: manual
+    unit: '% of the 20 reference checks match to within 0.1 degree in a'
+    direction: up
+    target: 100
+- id: GOAL-TEMPC-2
+  title: The result updates as the person types, with no button or submit
+  measure: an automated browser test on every pull request types each of the 20 reference
+    inputs into its field, and in 100% of cases the other field shows the correct
+    value to one decimal with no other action, from the first build through staging
+    sign-off
+  period: ''
+  metric:
+    source: manual
+    unit: reference inputs into its field, and in 100% of cases the ot
+    direction: up
+    target: 20
+- id: GOAL-TEMPC-3
+  title: Everyone can use the page on phone and laptop
+  measure: on every pull request and on the staging build before sign-off, automated
+    checks show every control reachable and usable by keyboard, every input with a
+    label, and 0 WCAG 2.1 AA failures at phone (375 px) and laptop (1280 px) widths
+  period: ''
+  metric:
+    source: manual
+    unit: 'WCAG 2.1 AA failures at phone (375 px) and laptop (1280 px) '
+    direction: up
+    target: 0
