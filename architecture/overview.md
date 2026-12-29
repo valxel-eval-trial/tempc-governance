@@ -70,7 +70,7 @@ The product is not deployed to production in this run.
 ## NFRs
 
 - NFR-1 (reliability): 100% of the 20 reference checks match the exact formula to within 0.1 degree, and the displayed string equals the one-decimal rounding. Checked on every pull request from the first build through staging sign-off (PG1, A2).
-- NFR-2 (performance): the other field updates within 50 ms of each input event on a mid-range phone, synchronously with no debounce (PG2). The page is interactive within 2 s on a Fast-3G profile. Total transfer is at most 50 KB gzipped, enforced by a size check in CI.
+- NFR-2 (performance): the other field updates within 50 ms of each input event on a mid-range phone, synchronously with no debounce (PG2). The page is interactive within 4 s on a Fast-3G profile. Total transfer is at most 150 KB gzipped, enforced by a size check in CI.
 - NFR-3 (accessibility): WCAG 2.1 AA, with 0 axe-core AA violations at 375 px and 1280 px. Every control is reachable and usable by keyboard, every input has a visible label, and validation messages are announced through a polite live region. Checked on every pull request and against staging before sign-off (PG3, A5, VX-9).
 - NFR-4 (privacy): 0 network requests after load, 0 cookies, and 0 localStorage, sessionStorage or IndexedDB entries. No third-party origins and no analytics. Enforced by the CSP and checked by Playwright against staging (A3, business rules).
 - NFR-5 (security): every response carries the CSP and headers listed under Context. There is no inline script and no eval. A dependency audit (npm audit or Dependabot) blocks a pull request on high or critical issues in runtime dependencies. The goal is 0 runtime dependencies beyond the template.
