@@ -1,0 +1,10 @@
+# Each component's dashboard template and targets, approved at G4 (ADR 0013).
+components:
+  valxel-eval/tempc-web:
+    approved_by: elmpp
+    availability_pct: 99.5
+    latency_ms: 500
+    role: consumer
+    sli: http
+    template: http-service
+    version: 2
