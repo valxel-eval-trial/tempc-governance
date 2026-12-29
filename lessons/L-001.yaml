@@ -1,0 +1,9 @@
+id: L-001
+phase: spec
+text: 'When writing the spec document, cover Acceptance criteria, Non-functional requirements, Agent notes
+  the way people did when they took it over: Resolved by gascity-pack rig-oversight on Matt''s behalf
+  (gp-6ap5n), submitted by oeverpad-network rig-oversight.'
+check: false
+sources:
+- TEMPC-FEAT-1 ESCALATION:SPEC resolved by elmpp
+cause: prompt
