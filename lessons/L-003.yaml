@@ -1,0 +1,9 @@
+id: L-003
+phase: architecture
+text: 'When writing the architecture document, cover Options, ADRs, Threats, Coverage, Performance the
+  way people did when they took it over: G4 approved by gascity-pack rig-oversight on Matt''s behalf (gp-6ap5n),
+  spec v2 with design v3; submitted by oeverpad-network rig-oversight.'
+check: false
+sources:
+- TEMPC-FEAT-1 G4 takeover by elmpp
+cause: prompt
