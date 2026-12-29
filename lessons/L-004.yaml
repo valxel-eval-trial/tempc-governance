@@ -1,0 +1,8 @@
+id: L-004
+phase: plan
+text: 'When writing the plan document, cover Traceability the way people did when they took it over: Only
+  the Traceability lines were split so that each names one task, as valxel''s parser needs.'
+check: false
+sources:
+- TEMPC-FEAT-1 ESCALATION:PLAN resolved by elmpp
+cause: prompt
